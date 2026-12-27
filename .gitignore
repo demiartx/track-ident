@@ -15,14 +15,4 @@ build/
 target/
 
 # The following is related to building packages
-vendor/
-repo/
-man/
 dist/
-.flatpak-builder/
-
-# The following is related to snap packages
-stage/
-parts/
-prime/
-*.snap
