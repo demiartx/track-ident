@@ -4,8 +4,7 @@ set -ex # Exit on error, print commands
 
 cd "$(dirname "$0")"
 
-# Dependencies:
-# sudo apt install gettext sed
+# Dependencies, in MSYS2: gettext and sed
 
 # Extract the translation strings present in the Glade file
 
@@ -13,10 +12,11 @@ cd "$(dirname "$0")"
 
 # Update .po templates based on .pot
 
-for locale in $(cat po/LINGUAS); do
+# On Windows, git may check LINGUAS out with CRLF line endings
+for locale in $(tr -d '\r' < po/LINGUAS); do
     msgmerge --no-fuzzy-matching \
         --update po/${locale}.po \
-        songrec.pot
+        track-ident.pot
     
     # Keep binary ".mo" files synced with the ".po" files,
     # as needed, if a tool like "poedit" didn't already
@@ -24,5 +24,5 @@ for locale in $(cat po/LINGUAS); do
 
     mkdir -p locale/${locale}/LC_MESSAGES/
     msgfmt po/${locale}.po \
-        -o locale/${locale}/LC_MESSAGES/songrec.mo
+        -o locale/${locale}/LC_MESSAGES/track-ident.mo
 done

@@ -15,15 +15,14 @@ A clear and concise description of what you expected to happen.
 
 **Program output**
 ```
-If possible, go to "SongRec ☰ menu → About... → Troubleshooting →
+If possible, go to "track-ident ☰ menu → About... → Troubleshooting →
 Debugging information" and share the obtained information here
 (or through an attachment using the "📎" icon of the Github editor)
 
-You can also run SongRec with the "songrec -v" command (or with
-the "flatpak run re.fossplant.songrec -v" command if you installed
-from Flatpak), and copy-paste terminal output here.
+You can also run track-ident with the "track-ident -v" command, and
+copy-paste terminal output here.
 
-You can also use "songrec -vvv" in order to obtain more output.
+You can also use "track-ident -vvv" in order to obtain more output.
 ```
 
 **Possible attachments**
@@ -32,9 +31,9 @@ you can share it here through using the "📎" icon of the
 Github editor.
 
 **Environment (please complete the following information):**
- - Operating system: [e.g. Ubuntu 26.04 LTS, Manjaro]
- - How did you install SongRec? [e.g. Flatpak, Snap, Ubuntu PPA, crates.io, Github source]
- - Version: [e.g. SongRec 0.7.2, git main tree, git commit `abefc5`]
+ - Operating system: [e.g. Windows 11 24H2]
+ - How did you install track-ident? [e.g. installer, standalone executable, built from source]
+ - Version: [e.g. track-ident 0.7.2, git main tree, git commit `abefc5`]
 
 **Additional context**
 Anything additional about the problem here.

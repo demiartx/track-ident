@@ -4,40 +4,35 @@ set -ex # Exit on error, print commands
 
 cd "$(dirname "$0")/.."
 
-# Dependencies:
-# sudo apt install gettext sed diffutils
+# Dependencies, in MSYS2: gettext, sed and diffutils
 
 # Extract the translation strings present in the Glade file
 
 # Regenerate the base ".pot" (translation template) file
 
-xgettext --c++ -kgettext -kpgettext --from-code utf-8 -o translations/songrec.pot.new \
-    songrec/src/*.rs songrec/src/core/audio_controllers/*.rs songrec/src/core/*.rs \
-    songrec/src/core/fingerprinting/*.rs songrec/src/gui/*.rs songrec/src/gui/*/*.rs \
-    songrec/src/plugins/*.rs songrec/src/utils/*.rs \
-
-xgettext --join-existing -L desktop -o translations/songrec.pot.new \
-    -k -kComment -kKeywords \
-    songrec/assets/freedesktop/re.fossplant.songrec.desktop
+xgettext --c++ -kgettext -kpgettext --from-code utf-8 -o translations/track-ident.pot.new \
+    track-ident/src/*.rs track-ident/src/core/audio_controllers/*.rs track-ident/src/core/*.rs \
+    track-ident/src/core/fingerprinting/*.rs track-ident/src/gui/*.rs track-ident/src/gui/*/*.rs \
+    track-ident/src/plugins/*.rs track-ident/src/utils/*.rs \
 
 xgettext --join-existing --from-code=UTF-8 --add-comments \
-    --keyword=_ --keyword=C_:1c,2 -o translations/songrec.pot.new \
-    songrec/assets/blueprint/*.blp
+    --keyword=_ --keyword=C_:1c,2 -o translations/track-ident.pot.new \
+    track-ident/assets/blueprint/*.blp
 
-xgettext --join-existing --its translations/songrec.its -o translations/songrec.pot.new \
-    songrec/assets/freedesktop/re.fossplant.songrec.metainfo.xml
+xgettext --join-existing --its translations/track-ident.its -o translations/track-ident.pot.new \
+    track-ident/assets/freedesktop/io.github.demiartx.track-ident.metainfo.xml
 
-newPotDate=`grep "POT-Creation-Date:" translations/songrec.pot.new | sed 's/.\{3\}$//'`
-oldPotDate=`grep "POT-Creation-Date:" translations/songrec.pot | sed 's/.\{3\}$//'`
-sed -i.bak 's/'"${newPotDate}"'/'"${oldPotDate}"'/' "translations/songrec.pot.new"
+newPotDate=`grep "POT-Creation-Date:" translations/track-ident.pot.new | sed 's/.\{3\}$//'`
+oldPotDate=`grep "POT-Creation-Date:" translations/track-ident.pot | sed 's/.\{3\}$//'`
+sed -i.bak 's/'"${newPotDate}"'/'"${oldPotDate}"'/' "translations/track-ident.pot.new"
 set +x
-changes=`diff "translations/songrec.pot" "translations/songrec.pot.new" || true`
+changes=`diff "translations/track-ident.pot" "translations/track-ident.pot.new" || true`
 if [ ! -z "$changes" ]; then
     set -x
-    sed -i.bak 's/'"${oldPotDate}"'/'"${newPotDate}"'/' "translations/songrec.pot.new"
-    mv "translations/songrec.pot.new" "translations/songrec.pot"
+    sed -i.bak 's/'"${oldPotDate}"'/'"${newPotDate}"'/' "translations/track-ident.pot.new"
+    mv "translations/track-ident.pot.new" "translations/track-ident.pot"
 else
     set -x
-    rm "translations/songrec.pot.new"
+    rm "translations/track-ident.pot.new"
 fi
-rm "translations/songrec.pot.new.bak"
+rm "translations/track-ident.pot.new.bak"

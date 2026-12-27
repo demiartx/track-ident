@@ -26,22 +26,7 @@ function run {
 	fi
 }
 
-APP_ID="re.fossplant.songrec"
-METAINFO="songrec/assets/freedesktop/re.fossplant.songrec.metainfo.xml"
-DESKTOP="songrec/assets/freedesktop/re.fossplant.songrec.desktop"
-
-git diff --cached --quiet "${METAINFO}"
-if [ "$?" -ne "0" ]; then
-	run appstreamcli validate "${METAINFO}"
-fi
-
-git diff --cached --quiet "songrec/src/" "songrec/build.rs" \
-	"packaging/xtask-mangen/src/" "packaging/xtask-mangen/build.rs"
+git diff --cached --quiet "track-ident/src/" "track-ident/build.rs"
 if [ "$?" -ne "0" ]; then
 	run cargo fmt
-fi
-
-git diff --cached --quiet "${DESKTOP}"
-if [ "$?" -ne "0" ]; then
-	run desktop-file-validate "${DESKTOP}"
 fi

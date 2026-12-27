@@ -1,0 +1,50 @@
+
+[build-system]
+requires = ["uv_build>=0.10.3,<0.11.0"]
+build-backend = "uv_build"
+
+[project]
+name = "track-ident"
+version = "0.1.0"
+authors = [
+    {name = "Marin Moulinier"},
+]
+description = "A partial, pure Python, command-line only version of track-ident"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "audioop-lts>=0.2.2",
+    "numpy>=2.4.4",
+    "pydub>=0.25.1",
+    "pytz>=2026.2",
+    "requests>=2.33.1",
+    "sounddevice>=0.5.5",
+]
+classifiers = [
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Sound/Audio :: Analysis",
+    "Topic :: Multimedia :: Sound/Audio :: Capture/Recording",
+    "Environment :: Console"
+]
+license = "GPL-3.0-or-later"
+
+[project.urls]
+Homepage = "https://github.com/demiartx/track-ident"
+Repository = "https://github.com/demiartx/track-ident/tree/main/track-ident-python"
+Issues = "https://github.com/demiartx/track-ident/issues"
+
+[project.scripts]
+track-ident-audio-file-to-fingerprint = "track_ident.utils.audio_file_to_fingerprint:main"
+track-ident-audio-file-to-recognized-song = "track_ident.utils.audio_file_to_recognized_song:main"
+track-ident-fingerprint-to-json = "track_ident.utils.fingerprint_to_json:main"
+track-ident-fingerprint-to-recognized-song = "track_ident.utils.fingerprint_to_recognized_song:main"
+track-ident-fingerprint-to-sound = "track_ident.utils.fingerprint_to_sound:main"
+
+[tool.ruff]
+line-length = 79
+
+[tool.ruff.format]
+quote-style = "single"
+

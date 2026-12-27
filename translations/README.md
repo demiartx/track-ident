@@ -1,4 +1,6 @@
-This directory contains instructions that you may follow if you are willing to help translating SongRec, including its GUI as well as its command line specification.
+This directory contains instructions that you may follow if you are willing to help translating track-ident, including its GUI as well as its command line specification.
+
+track-ident is a fork of [SongRec](https://github.com/marin-m/SongRec) and uses its translations. The Weblate platform below is the one of SongRec: the texts that only exist in track-ident (the tagging of audio files) are not there, and are translated by editing the `.po` files of this repository, as described further down.
 
 ## How to translate the interface?
 
@@ -9,13 +11,13 @@ You Github account should appear and be listed in the [contributors](https://git
 
 Alternatively and if you are easy with using git, you can also [clone the repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository), edit the `.po` files in the `translations/locale/` folder using a tool such as [`poedit`](https://poedit.net/download) and [submit a pull request](https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request).
 
-## How to rebuild SongRec while taking in account your translation?
+## How to rebuild track-ident while taking in account your translation?
 
 1. Download a `.po` file for your translation using the Weblate interface, for this, go to your your language and select "Files > Download translation". You should obtain a `.po` files
-1. Download the SongRec source code, either cloning the repository (using for example the `git clone git@github.com:marin-m/SongRec.git` command in your terminal, or directly [downloading the Zipball](https://github.com/marin-m/SongRec/archive/refs/heads/main.zip) from Github and extracting it to your hard disk).
-2. Save your `.po` file under the `translations/locale/fr_FR/LC_MESSAGES/songrec.po` file of the repository, replacing `fr_FR` with the locale code of your language, and creating the intermediary directories as needed.
-3. Run the `./translations/sync_pot_po_mo.sh` script that should generate a binary `.mo` file from the text `.po` file that you coped at the previous steps. Before that, you should install the dependencies of the concerned script (through the `sudo apt install gettext sed` command), and edit the script to include the locale code of your language within the lines starting with `for locale in` [...].
-4. Follow the [compilation instructions](https://github.com/marin-m/SongRec#compilation), until the `cargo run` command which should launch SongRec while taking in account your translation.
+1. Download the track-ident source code, either cloning the repository (using for example the `git clone git@github.com:demiartx/track-ident.git` command in your terminal, or directly [downloading the Zipball](https://github.com/demiartx/track-ident/archive/refs/heads/main.zip) from Github and extracting it to your hard disk).
+2. Save your `.po` file under the `translations/locale/fr_FR/LC_MESSAGES/track-ident.po` file of the repository, replacing `fr_FR` with the locale code of your language, and creating the intermediary directories as needed.
+3. Run the `./translations/sync_pot_po_mo.sh` script that should generate a binary `.mo` file from the text `.po` file that you coped at the previous steps. Before that, you should install the dependencies of the concerned script (`gettext` and `sed`, in MSYS2), and edit the script to include the locale code of your language within the lines starting with `for locale in` [...].
+4. Follow the [compilation instructions](https://github.com/demiartx/track-ident#compilation), until the `cargo run` command which should launch track-ident while taking in account your translation.
 
 ## How to make a good translation?
 
@@ -30,7 +32,7 @@ Alternatively and if you are easy with using git, you can also [clone the reposi
 * `The data-URI Shazam fingerprint to recognize.`: Data-URI is a data format (you may precise that this is a format, etc.).
 * `Invalid sample rate in decoded Shazam packet`: "Sample rate", like "Frequency band", is a technical signal processing term that is used in unlikely errors. You may want to find an equivalent translation for your langage, if there has been academic or didactic work using it at all.
 * The presence in `_` in a string (in `_Open` or `_Cancel`) means that there is an `Alt-` shortcut on the letter which is present after the underscore. This is a standard thing for GTK+-based programs.
-* `Song recognized`: This is the text from the GNOME notification when a song is recognized. I translated it to "Song identified" in French.
+* `Song recognized`: This is the text from the notification when a song is recognized. I translated it to "Song identified" in French.
 * `Recognition results`: This is the text for the title from the bottom-left frame of the GUI. I also translated it to "Identified song" in French because it sounded more natural.
 * `Recognize songs`: This is the text for the title from the top-left frame of the GUI.
 * For the command-line help, I used the indicative present time rather than infinitive (in terms of French grammar) to match the English present, because it sounded better.
